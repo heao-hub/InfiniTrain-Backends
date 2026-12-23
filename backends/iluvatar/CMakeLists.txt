@@ -1,3 +1,4 @@
+
 # CoreX ships its CUDA-compatible runtime and math libraries under lib64.
 find_library(ILUVATAR_RUNTIME_LIBRARY NAMES cudart HINTS "${COREX_PATH}/lib64" "${COREX_PATH}/lib" REQUIRED)
 find_library(ILUVATAR_BLAS_LIBRARY NAMES cublas HINTS "${COREX_PATH}/lib64" "${COREX_PATH}/lib" REQUIRED)
@@ -29,6 +30,7 @@ set(ILUVATAR_BACKEND_SOURCES
   src/backend.cc
   src/runtime/iluvatar_guard_impl.cc
   src/runtime/iluvatar_runtime_common.cc
+  src/kernels/common/gemm.cc
   ${ILUVATAR_DEVICE_SOURCES}
 )
 
@@ -101,6 +103,168 @@ if(BUILD_TEST)
       LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
     )
     target_include_directories(test_iluvatar_runtime PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${COREX_PATH}/include"
+    )
+
+    infini_train_add_test(
+      test_iluvatar_gemm
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_gemm.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+    target_include_directories(test_iluvatar_gemm PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${COREX_PATH}/include"
+    )
+
+    infini_train_add_test(
+      test_iluvatar_linear
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_linear.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+    target_include_directories(test_iluvatar_linear PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${COREX_PATH}/include"
+    )
+
+    infini_train_add_test(
+      test_iluvatar_matmul
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_matmul.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+
+    infini_train_add_test(
+      test_iluvatar_fp32_training
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_fp32_training.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+    target_include_directories(test_iluvatar_fp32_training PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${COREX_PATH}/include"
+    )
+
+    infini_train_add_test(
+      test_iluvatar_embedding
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_embedding.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+    target_include_directories(test_iluvatar_embedding PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${COREX_PATH}/include"
+    )
+
+    infini_train_add_test(
+      test_iluvatar_layernorm
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_layernorm.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+    target_include_directories(test_iluvatar_layernorm PRIVATE
+      "${CMAKE_CURRENT_SOURCE_DIR}/src"
+      "${COREX_PATH}/include"
+    )
+
+    infini_train_add_test(
+      test_iluvatar_softmax
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_softmax.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+
+    infini_train_add_test(
+      test_iluvatar_cross_entropy
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_cross_entropy.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+
+    infini_train_add_test(
+      test_iluvatar_elementwise
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_elementwise.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+
+    infini_train_add_test(
+      test_iluvatar_transform
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_transform.cc"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+
+    # Exercise the scalar device templates directly, including low-precision
+    # types that the FP32 elementwise compute path would otherwise bypass.
+    set_source_files_properties(tests/test_iluvatar_kernel_helper.cu PROPERTIES
+      LANGUAGE CXX
+      COMPILE_OPTIONS "${ILUVATAR_COMPILE_OPTIONS}"
+    )
+    infini_train_add_test(
+      test_iluvatar_kernel_helper
+      SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_iluvatar_kernel_helper.cu"
+      LABELS ${INFINITRAIN_BACKEND}
+      TEST_TIMEOUT 300
+      RUN_SERIAL
+      BINARY_REGISTRATION
+      SKIP_DEFAULT_FRAMEWORK_LINK
+      TEST_MAIN_TARGET infini_train_test_main_${INFINITRAIN_BACKEND}
+      LINK_LIBRARIES InfiniTrain::Backend::IluvatarExecutable
+    )
+    target_include_directories(test_iluvatar_kernel_helper PRIVATE
       "${CMAKE_CURRENT_SOURCE_DIR}/src"
       "${COREX_PATH}/include"
     )
